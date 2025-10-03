@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterplan V5 - adswarensicherung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* -- Basis-Farbpalette -- */
+            --deep-blue: #0D1B2A;
+            --steel-blue-base: #4682B4;
+            --steel-blue-hover-base: #3A709A;
+            --off-white: #F8F9FA;
+            --light-gray: #E9ECEF;
+            --medium-gray: #A0AEC0;
+            --white: #FFFFFF;
+            --success-green-base: #28a745;
+            --danger-red-base: #dc3545;
+
+            /* -- Semantische Farbvariablen für den Light Mode (Standard) -- */
+            --bg-primary: var(--off-white);
+            --bg-secondary: var(--white);
+            --bg-card: var(--white);
+            --bg-interactive: var(--light-gray);
+            --bg-interactive-hover: #DDE2E7;
+            --border-color: var(--light-gray);
+            --text-primary: #1A202C;
+            --text-secondary: #4A5568;
+            --text-on-accent: var(--white);
+            
+            /* -- Akzent- und Statusfarben -- */
+            --accent-primary: var(--steel-blue-base);
+            --accent-primary-hover: var(--steel-blue-hover-base);
+            --status-success: var(--success-green-base);
+            --status-danger: var(--danger-red-base);
+        }
+
+        html.dark {
+            /* -- Überschreiben für den Dark Mode -- */
+            --bg-primary: #121822;
+            --bg-secondary: #1A202C;
+            --bg-card: #1A202C;
+            --bg-interactive: #2D3748;
+            --bg-interactive-hover: #4A5568;
+            --border-color: #2D3748;
+            --text-primary: #F7FAFC;
+            --text-secondary: #A0AEC0;
+            
+            --accent-primary: #5A9BD5;
+            --accent-primary-hover: #7CB8E4;
+            --status-success: #38C172;
+            --status-danger: #E53E3E;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .brand-heading { font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); }
+        .section-card {
+            background-color: var(--bg-card);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        html.dark .section-card { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+        th, td { border: 1px solid var(--border-color); padding: 0.75rem 1rem; text-align: left; vertical-align: top; font-size: 0.9em; }
+        th { background-color: var(--bg-interactive); font-weight: 600; }
+        tbody tr:nth-of-type(odd) { background-color: var(--bg-primary); }
+
+        .positive { color: var(--status-success); font-weight: 600; }
+        .negative { color: var(--status-danger); font-weight: 600; }
+        
+        .fade-in-section { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in-section.is-visible { opacity: 1; transform: translateY(0); }
+
+        #scrollToTopBtn { position: fixed; bottom: 20px; right: 20px; opacity: 0; transform: translateY(10px); transition: all 0.3s; visibility: hidden; z-index: 100; background-color: var(--accent-primary); color: var(--text-on-accent); border-radius: 9999px; padding: 0.75rem; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        #scrollToTopBtn:hover { background-color: var(--accent-primary-hover); }
+        #scrollToTopBtn.visible { opacity: 1; transform: translateY(0); visibility: visible; }
+        
+        .text-link { color: var(--accent-primary); font-weight: 600; text-decoration: none; }
+        .text-link:hover { text-decoration: underline; color: var(--accent-primary-hover); }
+        .text-accent-primary { color: var(--accent-primary); }
+    </style>
+</head>
+<body id="top" class="antialiased transition-colors duration-300">
+
+    <nav class="sticky top-0 bg-bg-secondary/80 backdrop-blur-lg shadow-sm z-50 transition-colors duration-300 border-b border-border-color/50">
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl">
+            <div class="flex justify-between items-center py-3">
+                <a href="#top" class="flex items-center gap-2" aria-label="Zur Startseite">
+                    <svg class="w-8 h-8 text-accent-primary" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-8-3zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V13H5V6.3l7-3.11v9.8z"/></svg>
+                    <span class="brand-heading text-lg hidden sm:inline">adswarensicherung</span>
+                </a>
+                <div class="flex items-center">
+                    <div class="hidden md:flex items-center space-x-6 text-sm font-semibold text-text-secondary">
+                        <a href="#mission" class="text-link">Mission</a>
+                        <a href="#fahrplan" class="text-link">Fahrplan</a>
+                        <a href="#finanzen" class="text-link">Finanzen</a>
+                        <a href="#skalierung" class="text-link">Skalierung</a>
+                    </div>
+                    <button id="theme-toggle" class="ml-6 p-2 rounded-full text-text-secondary hover:bg-bg-interactive" aria-label="Farbschema umschalten">
+                        <svg id="theme-toggle-dark-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 18a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1zm-4.95-2.464A1 1 0 014.34 14.05l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zm-2.122-9.192a1 1 0 00-1.414 1.414l.707.707a1 1 0 101.414-1.414L2.77 4.343z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center my-12 md:my-16 fade-in-section">
+            <h1 class="text-4xl md:text-5xl brand-heading tracking-tighter">Masterplan: Das Operations-Handbuch</h1>
+            <p class="text-lg text-text-secondary max-w-3xl mx-auto mt-4">Der finale, konsolidierte Bauplan für den Aufbau unserer KI-Vertriebsmaschine, umgesetzt in der Corporate Identity von adswarensicherung.</p>
+        </header>
+        
+        <section class="section-card fade-in-section">
+            <h2 class="brand-heading text-2xl mb-4">Inhaltsverzeichnis</h2>
+            <ul class="list-disc list-inside text-text-secondary">
+                <li><a href="#mission" class="text-link">1. Mission, Rollen & KPIs</a></li>
+                <li><a href="#fahrplan" class="text-link">2. Der operative Fahrplan</a></li>
+                <li><a href="#technologie" class="text-link">3. Das Technologie-Cockpit</a></li>
+                <li><a href="#finanzen" class="text-link">4. Der Finanzplan (Budget: 6.000 €)</a></li>
+                <li><a href="#skalierung" class="text-link">5. Skalierung & Zukunftsvision</a></li>
+                <li><a href="#analyse" class="text-link">6. Finale strategische Analyse</a></li>
+            </ul>
+        </section>
+
+        <section id="mission" class="section-card fade-in-section">
+            <h2 class="brand-heading text-2xl mb-4">1. Mission, Rollen & KPIs</h2>
+            <p class="text-text-secondary mb-6">Wir kombinieren 40 Jahre Branchenerfahrung (Günter) mit modernster KI-Kompetenz (Hendrik), um die profitabelste Vertriebsmaschine im deutschen Warensicherungsmarkt aufzubauen.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-bg-primary p-6 rounded-lg border border-border-color">
+                    <h3 class="font-semibold text-lg text-accent-primary">Günters Rolle: Das Herz der Operation</h3>
+                    <p class="text-sm text-text-secondary mb-2">(Head of Sales & Coaching)</p>
+                    <ul class="list-disc list-inside text-text-secondary text-sm space-y-1">
+                        <li>Team rekrutieren & ausbilden</li>
+                        <li>Tägliches Coaching & Performance-Steigerung</li>
+                        <li>Wichtigste Verkaufsgespräche selbst führen</li>
+                    </ul>
+                    <p class="mt-3 text-sm font-semibold"><strong>KPIs:</strong> Team-Zielerreichung, Abschlussquote</p>
+                </div>
+                <div class="bg-bg-primary p-6 rounded-lg border border-border-color">
+                    <h3 class="font-semibold text-lg text-accent-primary">Hendriks Rolle: Das Gehirn & der Motor</h3>
+                    <p class="text-sm text-text-secondary mb-2">(Head of Technology & Operations)</p>
+                    <ul class="list-disc list-inside text-text-secondary text-sm space-y-1">
+                        <li>Team mit perfekten Leads versorgen</li>
+                        <li>Das "KI-Cockpit" steuern & weiterentwickeln</li>
+                        <li>Webseite & Marketing-Kanäle optimieren</li>
+                    </ul>
+                    <p class="mt-3 text-sm font-semibold"><strong>KPIs:</strong> Anzahl qualifizierter Leads/Tag, Prozess-Effizienz</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="fahrplan" class="section-card fade-in-section">
+            <h2 class="brand-heading text-2xl mb-4">2. Der operative Fahrplan</h2>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-semibold text-lg">Phase 0: Das Fundament (03.10. – 10.10.2025)</h3>
+                    <p class="text-text-secondary text-sm"><strong>Ziel:</strong> Innerhalb von 7 Tagen von Null auf Einstellungs-bereit kommen. (Anzeigen schalten, Tools einrichten, Prozesse vorbereiten).</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg">Phase 1: Der "Sales Bootcamp" (Oktober 2025)</h3>
+                    <p class="text-text-secondary text-sm"><strong>Ziel:</strong> Das 3-köpfige Team einstellen, intensiv coachen und die ersten Umsätze generieren. Der Prozess wird im Live-Betrieb getestet.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg">Phase 2: Stabilisierung & Profitabilität (Nov '25 – Jan '26)</h3>
+                    <p class="text-text-secondary text-sm"><strong>Ziel:</strong> Den Break-Even erreichen und ein wiederholbares, sich selbst tragendes System schaffen.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="technologie" class="section-card fade-in-section">
+            <h2 class="brand-heading text-2xl mb-4">3. Das Technologie-Cockpit (Hardware & Software)</h2>
+            <h3 class="font-semibold text-lg mb-3">Software ("Hyper-Lean"-Stack)</h3>
+            <p class="text-text-secondary text-sm mb-4">Fokus auf kosteneffiziente All-in-One-Plattformen mit hohem ROI.</p>
+            <table>
+                <thead><tr><th>Kategorie</th><th>Tool</th><th>Primärer Einsatzzweck</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Fundament</strong></td><td>HubSpot, Sipgate, Notion, Google Looker Studio</td><td>CRM, Telefonie, Wissensmanagement & kostenlose Dashboards.</td></tr>
+                    <tr><td><strong>Leads & Automatisierung</strong></td><td>Apollo.io / Instantly.ai, Google Ads, LinkedIn Sales Navigator, Make.com / Zapier</td><td>All-in-One Lead-Generierung, Inbound-Leads, Profi-Netzwerk & der "Klebstoff", der alles verbindet.</td></tr>
+                    <tr><td><strong>Analyse & KI</strong></td><td>Gemini API / GPT-4 API, Fireflies.ai / Fathom.video</td><td>Automatisierte Recherche, E-Mail-Erstellung & kostengünstige Gesprächsanalyse.</td></tr>
+                </tbody>
+            </table>
+            <h3 class="font-semibold text-lg mt-8 mb-3">Hardware-Strategie</h3>
+            <p class="text-text-secondary text-sm">Fokus auf professionell aufbereitete Business-Hardware (Refurbished), um 40-60% der Kosten zu sparen.</p>
+        </section>
+
+        <section id="finanzen" class="section-card fade-in-section">
+            <h2 class="brand-heading text-2xl mb-4">4. Der Finanzplan (Budget: 6.000 €)</h2>
+            <p class="text-text-secondary text-sm">Aggressive Prognose basierend auf dem "Hyper-Lean"-Ansatz, der eine schnellere Profitabilität zum Ziel hat.</p>
+            <table>
+                <thead>
+                    <tr><th>Monat</th><th>Kosten</th><th>Bruttogewinn (Prog.)</th><th>Monatsergebnis</th><th>Kontostand</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Start</strong></td><td>-</td><td>-</td><td>-</td><td><strong>6.000 €</strong></td></tr>
+                    <tr><td>Oktober '25</td><td>-2.800 €</td><td>+1.080 €</td><td class="negative">-1.720 €</td><td>4.280 €</td></tr>
+                    <tr><td>November '25</td><td>-2.050 €</td><td>+1.800 €</td><td class="negative">-250 €</td><td>4.030 €</td></tr>
+                    <tr><td>Dezember '25</td><td>-2.050 €</td><td>+2.280 €</td><td class="positive">+230 €</td><td><strong>4.260 €</strong></td></tr>
+                    <tr><td>Januar '26</td><td>-2.050 €</td><td>+2.520 €</td><td class="positive">+470 €</td><td><strong>4.730 €</strong></td></tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="skalierung" class="section-card fade-in-section">
+            <h2 class="brand-heading text-2xl mb-4">5. Skalierung & Zukunftsvision</h2>
+            <div>
+                <h3 class="font-semibold text-lg">Daten-getriebene Meilensteine</h3>
+                <ul class="list-disc list-inside text-text-secondary text-sm space-y-2 mt-2">
+                    <li><strong>Einstellung MA #4:</strong> Nach 2-3 Monaten Profitabilität & bei "positivem Lead-Stau" (>20% unbearbeitete Leads).</li>
+                    <li><strong>Umzug in externes Büro:</strong> Nach 2 Quartalen Profitabilität & bei Teamgröße von 5-6 Mitarbeitern.</li>
+                </ul>
+            </div>
+            <div class="mt-6">
+                <h3 class="font-semibold text-lg">Die Evolution des Geschäfts</h3>
+                <p class="text-text-secondary text-sm mt-2">Die kontinuierliche Weiterentwicklung der KI-Systeme wird es uns ermöglichen, vom reinen Reseller zum Technologie-Anbieter zu werden. Zukünftige Geschäftsmodelle wie <strong>"Security as a Service" (SaaS)</strong> im Abo oder KI-gestützte Inventur-Analysen sind das langfristige Ziel.</p>
+            </div>
+        </section>
+
+        <section id="analyse" class="section-card fade-in-section">
+            <h2 class="brand-heading text-2xl mb-4">6. Finale Analyse: Funktioniert dieses Modell?</h2>
+            <p class="text-text-secondary mb-6"><strong>Ehrliche Antwort: Ja, heute mehr denn je.</strong> Dieses Modell ist nicht nur eine Option, es ist die strategische Antwort auf die drei größten Realitäten im modernen B2B-Markt.</p>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-semibold text-lg text-accent-primary">1. Der Erwartungswandel der Kunden</h3>
+                    <p class="text-text-secondary text-sm">B2B-Einkäufer wollen heute beides: Die Bequemlichkeit eines E-Commerce-Shops und die hochkompetente Beratung eines Experten. Modelle, die nur eines von beiden bieten, scheitern. Euer Modell bedient beide Welten perfekt.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg text-accent-primary">2. Der Effizienzdruck</h3>
+                    <p class="text-text-secondary text-sm">Die Zeiten teurer Außendienstflotten sind vorbei. Ein KI-gestütztes Inside-Sales-Team ist die Definition von Effizienz – es erreicht mehr Kunden in kürzerer Zeit zu einem Bruchteil der Kosten. Euer Modell ist ökonomisch intelligenter und zukunftsfähig.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg text-accent-primary">3. Der Daten-Vorsprung</h3>
+                    <p class="text-text-secondary text-sm">Während traditionelle Wettbewerber auf Bauchgefühl angewiesen sind, ist euer Modell eine Datensammel-Maschine. Eure KI lernt aus jeder Interaktion und macht euren Prozess jeden Tag ein Stückchen schlauer. Dieser Zinseszinseffekt des Wissens ist ein uneinholbarer Wettbewerbsvorteil.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <button id="scrollToTopBtn" aria-label="Nach oben scrollen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </button>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pageElements = {
+                fadeInSections: document.querySelectorAll('.fade-in-section'),
+                themeToggleBtn: document.getElementById('theme-toggle'),
+                darkIcon: document.getElementById('theme-toggle-dark-icon'),
+                lightIcon: document.getElementById('theme-toggle-light-icon'),
+                scrollToTopBtn: document.getElementById('scrollToTopBtn'),
+            };
+
+            const setupFadeInObserver = () => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                pageElements.fadeInSections.forEach(section => observer.observe(section));
+            };
+
+            const setupThemeToggle = () => {
+                if (!pageElements.themeToggleBtn || !pageElements.darkIcon || !pageElements.lightIcon) return;
+                
+                const applyTheme = (theme) => {
+                    document.documentElement.classList.toggle('dark', theme === 'dark');
+                    pageElements.darkIcon.classList.toggle('hidden', theme === 'dark');
+                    pageElements.lightIcon.classList.toggle('hidden', theme !== 'dark');
+                };
+                
+                const savedTheme = localStorage.getItem('color-theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+                applyTheme(initialTheme);
+
+                pageElements.themeToggleBtn.addEventListener('click', () => {
+                    const newTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                    localStorage.setItem('color-theme', newTheme);
+                    applyTheme(newTheme);
+                });
+            };
+
+            const setupScrollToTop = () => {
+                if (!pageElements.scrollToTopBtn) return;
+                window.addEventListener('scroll', () => {
+                    pageElements.scrollToTopBtn.classList.toggle('visible', window.pageYOffset > 300);
+                }, { passive: true });
+                pageElements.scrollToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            };
+            
+            setupFadeInObserver();
+            setupThemeToggle();
+            setupScrollToTop();
+        });
+    </script>
+
+</body>
+</html>
